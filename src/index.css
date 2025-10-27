@@ -1,0 +1,190 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@variant dark (.dark &);
+
+@theme {
+  /* Dark mode configuration */
+  --color-scheme: light dark;
+
+  /* Custom fonts */
+  --font-display: 'Playfair Display', serif;
+  --font-sans: 'Inter', sans-serif;
+
+  /* Primary color palette */
+  --color-primary-50: #FFF4ED;
+  --color-primary-100: #FFE8DB;
+  --color-primary-200: #FFCEB7;
+  --color-primary-300: #FFB493;
+  --color-primary-400: #FF9A6F;
+  --color-primary-500: #FF6B35;
+  --color-primary-600: #E64F1A;
+  --color-primary-700: #B83D14;
+  --color-primary-800: #8A2D0F;
+  --color-primary-900: #5C1E0A;
+
+  /* Secondary color palette */
+  --color-secondary-50: #E6F2F5;
+  --color-secondary-100: #CCE5EB;
+  --color-secondary-200: #99CBD7;
+  --color-secondary-300: #66B1C3;
+  --color-secondary-400: #3397AF;
+  --color-secondary-500: #004E64;
+  --color-secondary-600: #003E4F;
+  --color-secondary-700: #002E3A;
+  --color-secondary-800: #001E26;
+  --color-secondary-900: #000F13;
+
+  /* Accent color palette */
+  --color-accent-50: #FEF9E6;
+  --color-accent-100: #FDF3CD;
+  --color-accent-200: #FBE79B;
+  --color-accent-300: #F9DB69;
+  --color-accent-400: #F7CF37;
+  --color-accent-500: #F7B801;
+  --color-accent-600: #C59301;
+  --color-accent-700: #936E01;
+  --color-accent-800: #624A00;
+  --color-accent-900: #312500;
+
+  /* Custom animations */
+  --animate-bounce-slow: bounce 2s infinite;
+  --animate-spin-slow: spin 3s linear infinite;
+}
+
+/* Base styles */
+body {
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+}
+
+/* Custom utility classes */
+.text-gradient {
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  background-image: linear-gradient(to right, var(--color-primary-500), var(--color-accent-500));
+}
+
+.btn-primary {
+  background-color: var(--color-primary-500);
+  color: white;
+  font-weight: 500;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  transition: all 0.2s;
+  transform-origin: center;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-600);
+  transform: scale(1.05);
+}
+
+.btn-primary:active {
+  transform: scale(0.95);
+}
+
+.btn-secondary {
+  background-color: var(--color-secondary-500);
+  color: white;
+  font-weight: 500;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-secondary-600);
+}
+
+.btn-accent {
+  background-color: var(--color-accent-500);
+  color: #1a1a1a;
+  font-weight: 500;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  transition: all 0.2s;
+}
+
+.btn-accent:hover {
+  background-color: var(--color-accent-600);
+}
+
+.card {
+  background-color: white;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  overflow: hidden;
+  transition: box-shadow 0.3s;
+}
+
+.card:hover {
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+}
+
+.input-field {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  background-color: white;
+  transition: all 0.2s;
+}
+
+.input-field:focus {
+  outline: none;
+  ring: 2px;
+  ring-color: var(--color-primary-500);
+  border-color: transparent;
+}
+
+/* Dark mode overrides */
+.dark .card {
+  background-color: #1f2937;
+}
+
+.dark .input-field {
+  background-color: #374151;
+  border-color: #4b5563;
+  color: white;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: #f3f4f6;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background-color: #1f2937;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-primary-400);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-primary-500);
+}
+
+/* Float animation */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
