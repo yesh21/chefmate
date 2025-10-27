@@ -103,39 +103,39 @@ function ProfilePage() {
       </motion.div>
 
       {/* Tabs */}
-      <div className="flex space-x-2 border-b border-gray-200 dark:border-gray-700">
+      <div className="flex space-x-1 sm:space-x-2 border-b border-gray-200 dark:border-gray-700 overflow-x-auto">
         <button
           onClick={() => setActiveTab('overview')}
-          className={`px-6 py-3 font-medium transition-colors ${
+          className={`px-3 sm:px-6 py-3 font-medium transition-colors whitespace-nowrap ${
             activeTab === 'overview'
               ? 'border-b-2 border-primary-500 text-primary-600 dark:text-primary-400'
               : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'
           }`}
         >
-          <TrendingUp className="w-5 h-5 inline mr-2" />
-          Overview
+          <TrendingUp className="w-4 h-4 sm:w-5 sm:h-5 inline mr-1 sm:mr-2" />
+          <span className="text-sm sm:text-base">Overview</span>
         </button>
         <button
           onClick={() => setActiveTab('achievements')}
-          className={`px-6 py-3 font-medium transition-colors ${
+          className={`px-3 sm:px-6 py-3 font-medium transition-colors whitespace-nowrap ${
             activeTab === 'achievements'
               ? 'border-b-2 border-primary-500 text-primary-600 dark:text-primary-400'
               : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'
           }`}
         >
-          <Trophy className="w-5 h-5 inline mr-2" />
-          Achievements
+          <Trophy className="w-4 h-4 sm:w-5 sm:h-5 inline mr-1 sm:mr-2" />
+          <span className="text-sm sm:text-base">Achievements</span>
         </button>
         <button
           onClick={() => setActiveTab('history')}
-          className={`px-6 py-3 font-medium transition-colors ${
+          className={`px-3 sm:px-6 py-3 font-medium transition-colors whitespace-nowrap ${
             activeTab === 'history'
               ? 'border-b-2 border-primary-500 text-primary-600 dark:text-primary-400'
               : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'
           }`}
         >
-          <Clock className="w-5 h-5 inline mr-2" />
-          History
+          <Clock className="w-4 h-4 sm:w-5 sm:h-5 inline mr-1 sm:mr-2" />
+          <span className="text-sm sm:text-base">History</span>
         </button>
       </div>
 
